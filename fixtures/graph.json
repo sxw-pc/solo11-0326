@@ -1,0 +1,141 @@
+[
+  {
+    "id": "event-001",
+    "at": 1,
+    "op": "graph.register",
+    "data": {
+      "key": "paper",
+      "owner": "meter"
+    }
+  },
+  {
+    "id": "event-002",
+    "at": 2,
+    "op": "graph.register",
+    "data": {
+      "key": "ink",
+      "owner": "meter"
+    }
+  },
+  {
+    "id": "event-003",
+    "at": 3,
+    "op": "graph.register",
+    "data": {
+      "key": "packing",
+      "owner": "meter"
+    }
+  },
+  {
+    "id": "event-004",
+    "at": 4,
+    "op": "graph.revise",
+    "data": {
+      "key": "paper",
+      "actor": "meter",
+      "predecessor": 0,
+      "value": 5
+    }
+  },
+  {
+    "id": "event-005",
+    "at": 5,
+    "op": "graph.revise",
+    "data": {
+      "key": "ink",
+      "actor": "meter",
+      "predecessor": 0,
+      "value": 7
+    }
+  },
+  {
+    "id": "event-006",
+    "at": 6,
+    "op": "graph.revise",
+    "data": {
+      "key": "packing",
+      "actor": "meter",
+      "predecessor": 0,
+      "value": 2
+    }
+  },
+  {
+    "id": "event-007",
+    "at": 7,
+    "op": "graph.define",
+    "data": {
+      "key": "sheet",
+      "actor": "calculator",
+      "predecessor": 0,
+      "reducer": "sum",
+      "inputs": [
+        "paper",
+        "ink"
+      ]
+    }
+  },
+  {
+    "id": "event-008",
+    "at": 8,
+    "op": "graph.define",
+    "data": {
+      "key": "kit",
+      "actor": "calculator",
+      "predecessor": 0,
+      "reducer": "sum",
+      "inputs": [
+        "sheet",
+        "packing"
+      ]
+    }
+  },
+  {
+    "id": "event-009",
+    "at": 9,
+    "op": "graph.define",
+    "data": {
+      "key": "crate",
+      "actor": "calculator",
+      "predecessor": 0,
+      "reducer": "sum",
+      "inputs": [
+        "packing"
+      ]
+    }
+  },
+  {
+    "id": "event-010",
+    "at": 10,
+    "op": "graph.define",
+    "data": {
+      "key": "sheet",
+      "actor": "calculator",
+      "predecessor": 1,
+      "reducer": "sum",
+      "inputs": [
+        "kit"
+      ]
+    }
+  },
+  {
+    "id": "event-011",
+    "at": 11,
+    "op": "graph.revise",
+    "data": {
+      "key": "paper",
+      "actor": "meter",
+      "predecessor": 1,
+      "value": 9
+    }
+  },
+  {
+    "id": "event-012",
+    "at": 12,
+    "op": "graph.revoke",
+    "data": {
+      "key": "paper",
+      "actor": "meter",
+      "version": 1
+    }
+  }
+]

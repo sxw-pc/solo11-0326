@@ -1,0 +1,231 @@
+[
+  {
+    "id": "event-001",
+    "at": 1,
+    "op": "graph.register",
+    "data": {
+      "key": "paper",
+      "owner": "meter"
+    }
+  },
+  {
+    "id": "event-002",
+    "at": 2,
+    "op": "graph.register",
+    "data": {
+      "key": "ink",
+      "owner": "meter"
+    }
+  },
+  {
+    "id": "event-003",
+    "at": 3,
+    "op": "graph.register",
+    "data": {
+      "key": "packing",
+      "owner": "meter"
+    }
+  },
+  {
+    "id": "event-004",
+    "at": 4,
+    "op": "graph.revise",
+    "data": {
+      "key": "paper",
+      "actor": "meter",
+      "predecessor": 0,
+      "value": 5
+    }
+  },
+  {
+    "id": "event-005",
+    "at": 5,
+    "op": "graph.revise",
+    "data": {
+      "key": "ink",
+      "actor": "meter",
+      "predecessor": 0,
+      "value": 7
+    }
+  },
+  {
+    "id": "event-006",
+    "at": 6,
+    "op": "graph.revise",
+    "data": {
+      "key": "packing",
+      "actor": "meter",
+      "predecessor": 0,
+      "value": 2
+    }
+  },
+  {
+    "id": "event-007",
+    "at": 7,
+    "op": "graph.define",
+    "data": {
+      "key": "sheet",
+      "actor": "calculator",
+      "predecessor": 0,
+      "reducer": "sum",
+      "inputs": [
+        "paper",
+        "ink"
+      ]
+    }
+  },
+  {
+    "id": "event-008",
+    "at": 8,
+    "op": "graph.define",
+    "data": {
+      "key": "kit",
+      "actor": "calculator",
+      "predecessor": 0,
+      "reducer": "sum",
+      "inputs": [
+        "sheet",
+        "packing"
+      ]
+    }
+  },
+  {
+    "id": "event-009",
+    "at": 9,
+    "op": "graph.define",
+    "data": {
+      "key": "crate",
+      "actor": "calculator",
+      "predecessor": 0,
+      "reducer": "sum",
+      "inputs": [
+        "packing"
+      ]
+    }
+  },
+  {
+    "id": "event-010",
+    "at": 10,
+    "op": "build.prepare",
+    "data": {
+      "key": "sheet",
+      "actor": "calculator",
+      "run": "sheet-1"
+    }
+  },
+  {
+    "id": "event-011",
+    "at": 11,
+    "op": "build.publish",
+    "data": {
+      "actor": "calculator",
+      "run": "sheet-1"
+    }
+  },
+  {
+    "id": "event-012",
+    "at": 12,
+    "op": "build.prepare",
+    "data": {
+      "key": "kit",
+      "actor": "calculator",
+      "run": "kit-1"
+    }
+  },
+  {
+    "id": "event-013",
+    "at": 13,
+    "op": "build.publish",
+    "data": {
+      "actor": "calculator",
+      "run": "kit-1"
+    }
+  },
+  {
+    "id": "event-014",
+    "at": 14,
+    "op": "build.prepare",
+    "data": {
+      "key": "crate",
+      "actor": "calculator",
+      "run": "crate-1"
+    }
+  },
+  {
+    "id": "event-015",
+    "at": 15,
+    "op": "build.publish",
+    "data": {
+      "actor": "calculator",
+      "run": "crate-1"
+    }
+  },
+  {
+    "id": "event-016",
+    "at": 16,
+    "op": "build.prepare",
+    "data": {
+      "key": "kit",
+      "actor": "calculator",
+      "run": "pending"
+    }
+  },
+  {
+    "id": "event-017",
+    "at": 17,
+    "op": "graph.revise",
+    "data": {
+      "key": "paper",
+      "actor": "meter",
+      "predecessor": 1,
+      "value": 9
+    }
+  },
+  {
+    "id": "event-018",
+    "at": 18,
+    "op": "build.publish",
+    "data": {
+      "actor": "calculator",
+      "run": "pending"
+    }
+  },
+  {
+    "id": "event-019",
+    "at": 19,
+    "op": "build.prepare",
+    "data": {
+      "key": "sheet",
+      "actor": "calculator",
+      "run": "sheet-2"
+    }
+  },
+  {
+    "id": "event-020",
+    "at": 20,
+    "op": "build.publish",
+    "data": {
+      "actor": "calculator",
+      "run": "sheet-2"
+    }
+  },
+  {
+    "id": "event-021",
+    "at": 21,
+    "op": "build.prepare",
+    "data": {
+      "key": "kit",
+      "actor": "calculator",
+      "run": "kit-2"
+    }
+  },
+  {
+    "id": "event-022",
+    "at": 22,
+    "op": "build.publish",
+    "data": {
+      "actor": "calculator",
+      "run": "kit-2"
+    }
+  }
+]
